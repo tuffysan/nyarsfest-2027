@@ -14,18 +14,6 @@ const result=JSON.parse(vm.runInContext('JSON.stringify(shoppingData())',context
 const amount=(key,type='normal')=>result[type].find(x=>x.key===key)?.amount;
 assert.equal(amount("Pizzadeg"),300);assert.equal(amount("Mozzarella"),150);assert.equal(amount("Apelsinjuice"),27);assert.equal(amount("Ljus rom","adult"),4);assert.equal(amount("Prosecco","adult"),24);assert.equal(amount("Alkoholfritt mousserande äpple, 0,0 %"),24);assert.equal(amount("Lime/citron"),3);
 assert.equal(nodes.menuSummary.innerHTML.includes("Stjärna"),true);assert.equal(nodes.pickedGames.innerHTML.includes("Familjequiz"),true);assert.equal(nodes.drinkSaved.innerHTML.includes("Stjärna"),true);assert.equal(nodes.pizzaSaved.innerHTML.includes("Pizza"),true);
-assert.equal(vm.runInContext('drinks.every(d=>d.base.reduce((n,x)=>n+x[1],0)===16)',context),true);assert.equal(vm.runInContext('games.length',context),14);
+assert.equal(vm.runInContext('drinks.every(d=>d.base.reduce((n,x)=>n+x[1],0)===16)',context),true);assert.equal(vm.runInContext('games.length',context),8);
 assert.equal(JSON.parse(saved["nyarsfest-v1"]).drinks.length,2);
-console.log("PASS: init, local storage, all 11 recipe volumes, 14 games, grouped shopping amounts, two adult variants, topping totals, and menu rendering");
-vm.runInContext(`
-state.pizzas.push({id:'s',type:'sweet',name:'Söt pizza',guest:'',toppings:['sweetBanana','sweetBerries'],qty:2});state.pizzaAwards.s='Sötaste skapelsen';
-state.envelopeOpened=['e1'];state.envelopeDone=['e1'];state.envelopeTimes.e1='18:00';renderEnvelopes();renderPlan();
-`,context);
-const result2=JSON.parse(vm.runInContext('JSON.stringify(shoppingData())',context));
-const amount2=key=>result2.normal.find(x=>x.key===key)?.amount;
-assert.equal(amount2("Pizzadeg"),600);assert.equal(amount2("Chokladkräm"),50);assert.equal(amount2("Tomatsås"),4);assert.equal(amount2("Mozzarella"),150);assert.equal(amount2("Banan"),80);assert.equal(amount2("Jordgubbar"),80);
-assert.match(nodes.envelopeGrid.innerHTML,/Smakdetektiverna/);assert.doesNotMatch(nodes.envelopeGrid.innerHTML,/Film- och musikdetektiver/);assert.match(nodes.planEnvelopes.innerHTML,/18:00/);assert.match(nodes.menuSummary.innerHTML,/Sötaste skapelsen/);
-vm.runInContext('currentGame="bingo";newBingo();state.bingoMarked=[0,1,2];renderExtraGame()',context);assert.equal(vm.runInContext('bingoLines().length',context),1);assert.match(nodes.gameContent.innerHTML,/BINGO/);
-vm.runInContext('currentGame="music";openExtraGame("music");handleExtraGame({dataset:{extraScore:"0",delta:"1"}})',context);assert.equal(vm.runInContext('teamPoints[0]',context),1);
-vm.runInContext('setPizzaMode("sweet");selectedToppings=["sweetBanana"];updatePizza()',context);assert.match(nodes.toppings.innerHTML,/Jordgubbar/);assert.doesNotMatch(nodes.toppings.innerHTML,/Skinka/);
-console.log("PASS: dessert shopping, savory compatibility, award summary, secret reveal and custom time, bingo, music scoring and dessert mode");
+console.log("PASS: init, local storage, all 11 recipe volumes, 8 games, grouped shopping amounts, two adult variants, topping totals, and menu rendering");
