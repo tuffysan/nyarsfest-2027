@@ -27,3 +27,26 @@ for (const id of ["taste","bag","backdraw","capsule"]) {
 vm.runInContext('currentGame="bingo";openExtraGame("bingo");state.bingoMarked=[0,1,2];renderExtraGame()',context);assert.equal(vm.runInContext('bingoLines().length',context),1);assert.match(nodes.gameContent.innerHTML,/BINGO/);
 vm.runInContext('currentGame="music";openExtraGame("music");handleExtraGame({dataset:{extraScore:"0",delta:"1"}})',context);assert.equal(vm.runInContext('teamPoints[0]',context),1);
 console.log("PASS: seven additional game cards, clue decks, bingo, team scoring, Zeb Easter egg, first-version page structure");
+vm.runInContext(`
+state.drinks.push({id:'c',color:'custom',customColor:'#a87cff',customColorName:'Lavendel',flavor:'berry',name:'Lavendeldrink',guest:'Test',garnishes:['lime'],customGarnishes:['Sockervadd','Guldstjärnor'],kids:2,adults:1});
+state.pizzas.push({id:'cp',name:'Kreativa pizzan',guest:'',toppings:['bacon'],customToppings:[{name:'Köttbullar',grams:40}],qty:2});renderSaved();renderPlan();
+`,context);
+const resultCustom=JSON.parse(vm.runInContext('JSON.stringify(shoppingData())',context));
+const cAmount=(key,unit,type='normal')=>resultCustom[type].find(x=>x.key===key&&x.unit===unit)?.amount;
+assert.equal(cAmount("Sockervadd","glas"),3);
+assert.equal(cAmount("Guldstjärnor","glas"),3);
+assert.equal(cAmount("Hallonsirap","cl"),6);
+assert.equal(cAmount("Livsmedelsfärg – Lila","förp."),1);
+assert.equal(cAmount("Gin","cl","adult"),4);
+assert.equal(cAmount("Köttbullar","g"),80);
+assert.equal(cAmount("Tillagad bacon","g"),50);
+assert.equal(cAmount("Pizzadeg","g"),600);
+assert.match(nodes.drinkSaved.innerHTML,/Lavendel/);
+assert.match(nodes.pizzaSaved.innerHTML,/Köttbullar/);
+assert.match(nodes.menuSummary.innerHTML,/Sockervadd/);
+assert.match(nodes.menuSummary.innerHTML,/Livsmedelsfärg/);
+assert.match(nodes.menuSummary.innerHTML,/Köttbullar/);
+assert.equal(vm.runInContext('getDrink("custom","#b1a3ff","Lila","apple").base.reduce((n,x)=>n+x[1],0)',context),16);
+assert.equal(vm.runInContext('getDrink("rainbow","#80c7f5","","coconut").base.reduce((n,x)=>n+x[1],0)',context),16);
+assert.equal(vm.runInContext('getDrink("custom","<img>","", "auto").color',context),"#80c7f5");
+console.log("PASS: arbitrary color and flavor recipe, user decorations, color supply, custom pizza toppings with grams and preserved earlier selections");
