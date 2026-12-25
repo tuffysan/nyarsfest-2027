@@ -14,6 +14,16 @@ const result=JSON.parse(vm.runInContext('JSON.stringify(shoppingData())',context
 const amount=(key,type='normal')=>result[type].find(x=>x.key===key)?.amount;
 assert.equal(amount("Pizzadeg"),300);assert.equal(amount("Mozzarella"),150);assert.equal(amount("Apelsinjuice"),27);assert.equal(amount("Ljus rom","adult"),4);assert.equal(amount("Prosecco","adult"),24);assert.equal(amount("Alkoholfritt mousserande äpple, 0,0 %"),24);assert.equal(amount("Lime/citron"),3);
 assert.equal(nodes.menuSummary.innerHTML.includes("Stjärna"),true);assert.equal(nodes.pickedGames.innerHTML.includes("Familjequiz"),true);assert.equal(nodes.drinkSaved.innerHTML.includes("Stjärna"),true);assert.equal(nodes.pizzaSaved.innerHTML.includes("Pizza"),true);
-assert.equal(vm.runInContext('drinks.every(d=>d.base.reduce((n,x)=>n+x[1],0)===16)',context),true);assert.equal(vm.runInContext('games.length',context),8);
+assert.equal(vm.runInContext('drinks.every(d=>d.base.reduce((n,x)=>n+x[1],0)===16)',context),true);assert.equal(vm.runInContext('games.length',context),15);
 assert.equal(JSON.parse(saved["nyarsfest-v1"]).drinks.length,2);
-console.log("PASS: init, local storage, all 11 recipe volumes, 8 games, grouped shopping amounts, two adult variants, topping totals, and menu rendering");
+console.log("PASS: init, local storage, all 11 recipe volumes, 15 games, grouped shopping amounts, two adult variants, topping totals, and menu rendering");
+assert.equal(vm.runInContext('games.filter(g=>extraGameIds.includes(g.id)).length',context),7);
+assert.match(nodes.timeline.innerHTML,/Zeb spelar Bingolotto på TV4/);
+assert.equal(html.includes('id="envelopes"'),false);
+for (const id of ["taste","bag","backdraw","capsule"]) {
+ vm.runInContext('currentGame='+JSON.stringify(id)+';openExtraGame(currentGame);handleExtraGame({dataset:{extra:"next"}})',context);
+ assert.match(nodes.gameContent.innerHTML,/Uppdrag 2/);
+}
+vm.runInContext('currentGame="bingo";openExtraGame("bingo");state.bingoMarked=[0,1,2];renderExtraGame()',context);assert.equal(vm.runInContext('bingoLines().length',context),1);assert.match(nodes.gameContent.innerHTML,/BINGO/);
+vm.runInContext('currentGame="music";openExtraGame("music");handleExtraGame({dataset:{extraScore:"0",delta:"1"}})',context);assert.equal(vm.runInContext('teamPoints[0]',context),1);
+console.log("PASS: seven additional game cards, clue decks, bingo, team scoring, Zeb Easter egg, first-version page structure");
