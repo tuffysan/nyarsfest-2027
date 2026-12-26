@@ -126,13 +126,35 @@
 .relaxed-plan-actions{margin-top:14px}.planrow.relaxed-holding{grid-template-columns:38px 1fr 22px;gap:9px}.hold-icon{text-align:center;font-size:1.4rem}
 @media(max-width:540px){.chill-note .actions{width:100%}.chill-note .actions .button{flex:1}.relaxed-item-actions .reorder-controls{margin-left:auto}}
 @media print{.relaxed-item{break-inside:avoid}.relaxed-item-actions{display:none!important}}
+/* Morbrors hemliga kuvert */
+.shared-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.8rem;margin:10px 0 0;padding:7px 12px;border-radius:10px;background:#fff9ed;color:#6b5630;border:1px solid #ebddbd}
+.shared-bar [data-kind=ok]{color:#30613b}.shared-bar [data-kind=offline]{color:#974a24;font-weight:650}.shared-bar button{border:0;background:transparent;color:inherit;text-decoration:underline;padding:4px 5px}
+.envelope-hero{position:relative;overflow:hidden;padding:32px;display:grid;grid-template-columns:1fr 180px;gap:18px;align-items:center;border-radius:25px;background:radial-gradient(circle at 85% 40%,#8d512c 0%,#592c3b 40%,#281c2f 100%);color:#fff3dc;box-shadow:0 12px 30px #4c26331c;margin-bottom:18px;border:1px solid #ba8c55}
+.envelope-hero h2{color:#ffd588;font-size:clamp(2rem,4vw,3rem);line-height:1.12;margin:0 0 12px}.envelope-hero p{margin:0;max-width:560px;font-size:1.05rem}
+.hero-envelope{position:relative;width:160px;height:110px;border-radius:9px;background:linear-gradient(145deg,#ffe4a3,#d89a50);transform:rotate(-9deg);box-shadow:0 15px 25px #160e1a70,inset 0 0 0 1px #ffecab;overflow:hidden}
+.hero-envelope:before,.envelope-paper:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,#fff1bc,#e8b264);clip-path:polygon(0 0,100% 0,50% 67%);filter:drop-shadow(0 2px 2px #68472e55)}
+.hero-envelope span{position:absolute;top:52%;left:50%;transform:translate(-50%,-50%);background:linear-gradient(120deg,#a6414b,#6c1f36);color:#ffe2a3;font-size:1.7rem;border-radius:50%;width:43px;height:43px;display:grid;place-items:center;box-shadow:0 2px 4px #72432e55}
+.envelope-timer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;background:#fff8e9;border-color:#e6c987;margin-bottom:18px}
+.envelope-timer p{margin:4px 0 0}.envelope-clock{font-weight:850;font-size:clamp(1.75rem,4vw,2.4rem);font-variant-numeric:tabular-nums;color:#8b4b28;line-height:1.1}
+.envelope-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:12px 0 20px}
+.secret-envelope{gap:4px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:17px 9px;border-radius:17px;border:1px solid #e8cf9f;min-height:174px;background:linear-gradient(145deg,#fffdf7,#fff3d4);color:#573329;box-shadow:0 4px 13px #65492b12;transition:transform .18s,box-shadow .18s}
+.secret-envelope:not(:disabled):hover{transform:translateY(-3px);box-shadow:0 10px 22px #65492b22}.secret-envelope:disabled{opacity:.63;cursor:not-allowed}.secret-envelope.opened{background:#edf5e6;border-color:#cddfbc}.secret-envelope.selected{outline:2px solid #ad6d38}
+.envelope-paper{position:relative;display:block;width:85px;height:56px;border-radius:5px;background:linear-gradient(145deg,#fbd487,#cf9956);box-shadow:0 5px 8px #83572535;overflow:hidden;margin-bottom:8px}
+.envelope-seal{position:absolute;top:52%;left:50%;transform:translate(-50%,-50%);background:#8c3049;color:#ffe4a2;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:.9rem;box-shadow:0 2px 3px #55332055}
+.opened .envelope-paper{background:#e5e9d8;transform:rotate(-5deg)}.opened .envelope-seal{background:#427749;color:#fff}.envelope-recipient{font-size:.84rem;font-weight:600}.envelope-state{font-size:.76rem;color:#765c43}
+.envelope-reveal{border:2px solid #e7c585;background:#fff9e9;scroll-margin-top:70px;margin:12px 0 20px}.envelope-reveal h3{font-size:clamp(1.4rem,3vw,2rem);color:#713349}.reveal-recipient{color:#a1663d;font-weight:800;margin:0 0 5px}.envelope-reveal #revealMessage{font-size:1.16rem;white-space:pre-wrap;overflow-wrap:anywhere}
+.morbror-actions{display:flex;justify-content:flex-end;margin:22px 0 13px}.admin-setting{padding:14px 0;border-top:1px solid #e4ded2;margin-bottom:12px}
+.admin-setting h4{margin:0 0 12px}.admin-setting textarea{width:100%;resize:vertical;font:inherit;border:1px solid #d5dce2;border-radius:10px;padding:10px;box-sizing:border-box}
+.admin-env-row{padding:12px 0;border-bottom:1px solid #eae2d4;overflow-wrap:anywhere}.admin-env-row small{display:block;color:var(--muted)}.admin-env-row p{margin:5px 0;white-space:pre-wrap}.admin-env-row .actions{margin:5px 0 0}
+.hero-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-cards .launch:last-child{grid-column:auto}
+@media(max-width:540px){.hero-cards{grid-template-columns:1fr}.envelope-grid{gap:9px;grid-template-columns:repeat(2,minmax(0,1fr))}.envelope-hero{padding:23px;grid-template-columns:1fr 80px;gap:8px}.hero-envelope{width:72px;height:54px}.hero-envelope span{width:23px;height:23px;font-size:.95rem}.envelope-hero p{font-size:.95rem}.secret-envelope{min-height:142px;padding:12px 5px}.envelope-paper{width:70px;height:46px}.shared-bar{font-size:.75rem}}
 </style>
 </head>
 <body>
-<header><div class="shell top"><div class="brand"><span class="brandmark">✦</span> Nyårsfest 2027</div><nav class="nav" aria-label="Huvudmeny"><button data-page="home" aria-current="page">Start</button><button data-page="drinks">🥤 Drinklabbet</button><button data-page="pizza">🍕 Pizzaverkstaden</button><button data-page="games">🎲 Lekar & spel</button><button data-page="plan">📋 Kvällsplan</button></nav></div></header>
-<main class="shell">
+<header><div class="shell top"><div class="brand"><span class="brandmark">✦</span> Nyårsfest 2027</div><nav class="nav" aria-label="Huvudmeny"><button data-page="home" aria-current="page">Start</button><button data-page="drinks">🥤 Drinklabbet</button><button data-page="pizza">🍕 Pizzaverkstaden</button><button data-page="games">🎲 Lekar & spel</button><button data-page="envelopes">💌 Hemliga kuvert</button><button data-page="plan">📋 Kvällsplan</button></nav></div></header>
+<main class="shell"><div class="shared-bar no-print"><span id="sharedStatus" role="status">⟳ Ansluter till familjens gemensamma val…</span><button type="button" id="sharedRetry">Uppdatera</button></div>
 <section id="home" class="page active"><div class="hero newyear-hero"><div class="hero-intro"><div class="hero-date">31 december 2026 · Familjens nyår</div><h1>Vår magiska <span>nyårskväll!</span></h1></div><div class="hero-art family-art"><img src="assets/familjen-nyar-morbror-smyger.webp" width="1200" height="900" alt="Tecknad illustration av familjen kring nyårsbordet med morbror som busigt kikar fram bakom Zeb." fetchpriority="high" decoding="async"></div><div class="hero-message"><p>Färgglada drinkar, egna mästerverk i pizzaugnen och en kväll full av skratt. Alla får vara med och bestämma.</p><button class="button gold" data-page="drinks">Sätt igång! <span aria-hidden="true">→</span></button></div></div>
-<div class="hero-cards"><button class="launch" data-page="drinks"><span class="emoji">🥤</span><div class="launch-copy"><h3>Drinklabbet</h3><p>Välj favoritfärg och skapa din egen festdrink.</p></div><span class="go">→</span></button><button class="launch" data-page="pizza"><span class="emoji">🍕</span><div class="launch-copy"><h3>Pizzaverkstaden</h3><p>Bygg din egen pizza – med allt du gillar.</p></div><span class="go">→</span></button><button class="launch" data-page="games"><span class="emoji">🎲</span><div class="launch-copy"><h3>Lekar & spel</h3><p>Uppdrag, klurigheter och familjeutmaningar.</p></div><span class="go">→</span></button></div>
+<div class="hero-cards"><button class="launch" data-page="drinks"><span class="emoji">🥤</span><div class="launch-copy"><h3>Drinklabbet</h3><p>Välj favoritfärg och skapa din egen festdrink.</p></div><span class="go">→</span></button><button class="launch" data-page="pizza"><span class="emoji">🍕</span><div class="launch-copy"><h3>Pizzaverkstaden</h3><p>Bygg din egen pizza – med allt du gillar.</p></div><span class="go">→</span></button><button class="launch" data-page="games"><span class="emoji">🎲</span><div class="launch-copy"><h3>Lekar & spel</h3><p>Uppdrag, klurigheter och familjeutmaningar.</p></div><span class="go">→</span></button><button class="launch" data-page="envelopes"><span class="emoji">💌</span><div class="launch-copy"><h3>Morbrors hemliga kuvert</h3><p>Överraskningar att öppna i er egen takt.</p></div><span class="go">→</span></button></div>
 <aside class="zeb-bingo" aria-label="Zebs nyårsprogram"><img class="zeb-portrait" src="assets/zeb-bingo.webp" width="800" height="600" alt="Zeb koncentrerar sig på bingolotten framför TV:n, med nyårsfyrverkerier och snacks." decoding="async"><div><h3>Zeb har bokat TV:n!</h3><p><strong>Zeb ska spela Bingolotto på TV4.</strong> Kvällens självutnämnda bingogeneral har reserverat soffan. Pizza och snacks får levereras – men stör endast vid reklamavbrott i Bingolotto! 😉</p></div></aside><div class="countdown"><div><strong>Snart är det 2027!</strong><div class="small">Nedräkning till tolvslaget i Sverige</div></div><div class="time" id="countdown">—</div></div><div class="actions"><button class="button outline" data-page="plan">Se kvällsplan & inköpslista →</button></div></section>
 
 <section id="drinks" class="page"><div class="sectionhead drink-heading"><div><h2>Drinklabbet 🥤</h2><p class="sub">Välj vilken färg, smak och dekoration du vill. Vi tar fram ett recept efter dina val!</p></div><img class="activity-art drink-art" src="assets/noora-rio-drink.webp" width="720" height="480" alt="Noora och Rio blandar färgglada alkoholfria festdrinkar." decoding="async" loading="lazy"></div><div class="split"><div class="stack"><div class="panel"><div class="field"><label for="drinkGuest">Vem är drinken till?</label><input id="drinkGuest" maxlength="30" placeholder="Ditt namn (frivilligt)" autocomplete="off"></div><div class="field-label">1. Välj din favoritfärg</div><div class="palette" id="palette"></div><div class="custom-box"><button type="button" class="pill" id="customColorToggle" aria-pressed="false">🎨 Välj valfri egen färg</button><div id="customColorControls" class="hidden"><div class="field" style="margin-top:10px"><label for="customColor">Välj färg</label><div class="color-input-row"><input id="customColor" type="color" value="#80c7f5"><span class="color-value" id="customColorValue">#80C7F5</span></div></div><div class="field"><label for="customColorName">Vad heter färgen? (frivilligt)</label><input id="customColorName" maxlength="30" placeholder="Exempel: Isblå, neonrosa, syrenlila"></div><p class="small">Receptet anpassas med livsmedelsfärg vid behov. Verklig färg kan skilja sig från förhandsvisningen.</p></div></div><div class="field-label">2. Vilken smak gillar du?</div><div class="pills" id="drinkFlavors"></div><div class="field-label">3. Välj dekorationer</div><div class="pills" id="garnishes"></div><div class="custom-box"><label class="field-label" for="customGarnish">Egen dekoration</label><div class="custom-add" style="margin-top:7px"><input id="customGarnish" type="text" maxlength="120" placeholder="T.ex. sockervadd, godis, stjärnor"><button type="button" class="button light smallbtn" id="addCustomGarnish">+ Lägg till</button></div><div class="custom-tags" id="customGarnishTags"></div><p class="small">Lägg bara ätbara dekorationer i drycken. Andra prydnader kan sitta utanpå glaset.</p></div><div class="field"><label for="drinkName">4. Ge din drink ett namn</label><input id="drinkName" maxlength="40" placeholder="Exempel: Midnattsmagi"></div><div class="field"><label for="kidsQty">Antal alkoholfria glas (barn och vuxna)</label><input type="number" id="kidsQty" min="0" max="30" value="1"></div><details class="adult" style="margin:0 0 15px"><summary>För vuxna: antal glas med alkohol</summary><div class="field" style="margin-bottom:0"><label for="adultQty">Vuxenglas med alkohol</label><input type="number" id="adultQty" min="0" max="30" value="0"></div></details><div class="actions"><button class="button light" id="findRecipe">✨ Visa mitt recept</button><button class="button" id="saveDrink">Spara vår drink ✦</button></div><p class="small" style="margin-top:10px">Barnens drink är alltid alkoholfri. Vuxenversionen blandas separat.</p></div><div class="panel"><h3>Våra valda drinkar</h3><div id="drinkSaved" class="saved-list"></div></div></div><div class="panel" id="drinkRecipePanel"><div class="preview"><div class="drinkstage"><div class="straw"></div><div class="glass"><div id="liquid" class="liquid"></div><div class="ice"></div><div class="ice two"></div><div class="bubbles"></div><div class="glassshine"></div></div><span class="garnish" id="garnishPreview"></span></div><div class="previewname" id="drinkPreviewName"></div><div class="custom-preview-text" id="customGarnishPreview"></div></div><div id="recipe" class="recipe"></div><div class="tip" style="margin-top:12px">✨ Använd ätbart glitter, alkoholfria siraper och färska frukter. Vuxna ansvarar för alkohol, is och glas som kan gå sönder.</div></div></div></section>
@@ -142,7 +164,33 @@
 <section id="games" class="page"><div class="sectionhead games-heading"><img class="activity-art games-art" src="assets/noora-rio-lek.webp" width="720" height="480" alt="Rio och Noora skrattar och spelar familjespel på nyårsafton." decoding="async" loading="lazy"><div><h2>Lekar & spel 🎲</h2><p class="sub">Välj det Rio, Noora och de vuxna känner för. Lek så länge det är roligt – och ta paus när ni vill!</p></div></div>
 <div class="panel chill-note"><div><strong>Ingen stress, bara nyårsmys! ✨</strong><p class="small">Lägg till hur många lekar ni vill som idéer för kvällen. Alla är frivilliga, och speltiderna är bara ungefärliga.</p></div><div class="actions"><button type="button" class="button light" id="addGamePause">☕ Lägg till paus</button><button type="button" class="button outline" data-page="plan">Se våra valda lekar →</button></div></div><div class="ready-games-toolbar"><h3 id="gameCount">Färdiga lekar</h3><div class="field"><label for="gameSearch">Hitta en lek</label><input id="gameSearch" type="search" placeholder="Sök på namn eller typ av lek" autocomplete="off"></div></div><div id="gameCards" class="game-grid"></div><div id="gameArea" class="panel game-area hidden"><div class="sectionhead"><div><h3 id="gameTitle"></h3><p class="small" id="gameInstructions"></p></div><button class="button light smallbtn" id="closeGame">Stäng ×</button></div><div id="gameContent" class="game-stage"></div></div><details class="game-inspiration"><summary>Inspiration till lekarna</summary><p class="small">Familjevarianterna är anpassade för små grupper, 5-åringar, äldre barn och vuxna. Regler och uppdragskort är omarbetade för er nyårsfest.</p><ul class="small"><li><a href="https://www.aktivitetsbanken.se/kims-lek" target="_blank" rel="noopener noreferrer">Scouternas Aktivitetsbank – Kims lek</a></li><li><a href="https://www.aktivitetsbanken.se/fruktsallad" target="_blank" rel="noopener noreferrer">Scouternas Aktivitetsbank – Fruktsallad</a></li><li><a href="https://www.aktivitetsbanken.se/har-ni-hort" target="_blank" rel="noopener noreferrer">Scouternas Aktivitetsbank – Har ni hört?</a></li><li><a href="https://www.junis.se/ledare/wp-content/uploads/sites/2/2023/03/schysstalekarattdela.pdf" target="_blank" rel="noopener noreferrer">Junis – Schyssta lekar</a></li><li><a href="https://www.kalasguiden.se/lekar/lekar-for-sma-barn-1/hela-havet-stormar-4.html" target="_blank" rel="noopener noreferrer">Kalasguiden – Hela havet stormar</a></li></ul></details></section>
 
-<section id="plan" class="page"><div class="sectionhead"><div><h2>Vår kvällsplan 📋</h2><p class="sub">En kväll helt i er egen takt. Här samlas lekar, pauser, meny och inköpslista.</p></div><button class="button outline no-print" id="printPlan">Skriv ut</button></div><div class="split"><div class="stack"><div class="panel"><h3>Våra valda lekar & pauser</h3><p class="small">En lista med idéer, inte ett schema. Välj nästa lek när det passar, ändra ordningen eller hoppa över en lek. Ni behöver inte hinna med allt.</p><div id="pickedGames" class="relaxed-plan-list"></div><div class="actions no-print relaxed-plan-actions"><button type="button" class="button light" id="addPlanPause">☕ Lägg till paus</button><button type="button" class="button outline" data-page="games">+ Hitta fler lekar</button></div></div><div class="panel"><h3>Nyårsmys i egen takt</h3><p class="small">Inga fasta tider att passa. Välj det som känns rätt för familjen och fira barnens tolvslag när ni vill.</p><div id="timeline"></div><div class="actions no-print"><button class="button gold" id="party">🎉 Fira barnens tolvslag!</button></div><p class="small" style="margin-top:10px">Fira med en gemensam nedräkning, musik ni själva väljer och alkoholfritt bubbel.</p></div><div class="panel"><h3>Vår meny</h3><div id="menuSummary"></div></div></div><div class="stack"><div class="panel"><h3>Gemensam inköpslista</h3><p class="small">Beräknas från sparade pizzor och drinkar. Toppings är ungefärliga; avrunda till butikens förpackningar.</p><div id="shopping" class="shopping" style="margin-top:12px"></div><details class="adult"><summary>Vuxendrinkar – alkohol separat</summary><div id="adultShopping" class="shopping"></div></details><div class="actions no-print"><button id="copyShopping" class="button">Kopiera lista</button><button id="resetChecks" class="button light">Avmarkera alla</button></div></div><div class="panel"><h3>Festfix</h3><div id="partyChecklist" class="checklist"></div></div><div class="panel no-print"><h3>Våra sparade val</h3><p class="small">Sparas enbart i den här webbläsaren. Ingen databas, inget konto och ingen delning av namn.</p><div class="actions"><button class="button danger smallbtn" id="resetAll">Rensa alla val</button></div></div></div></div></section>
+<section id="envelopes" class="page">
+ <div class="envelope-hero">
+  <div><h2>Morbrors hemliga kuvert 🤫</h2><p>Rio och Noora, morbror har hittat på små överraskningar! Välj ett kuvert när ni vill – ingen brådska och absolut inget måste.</p></div>
+  <div class="hero-envelope" aria-hidden="true"><span>✦</span></div>
+ </div>
+ <div class="panel envelope-timer" role="status"><div><strong id="envelopeClockLabel">Hämtar hemligheterna…</strong><p class="small">Efter varje öppning väntar alla på nästa. Pausa, lek eller mys under tiden.</p></div><div class="envelope-clock" id="envelopeClock">—</div></div>
+ <div id="envelopeCards" class="envelope-grid" aria-label="Hemliga kuvert"></div>
+ <div id="envelopeReveal" class="panel envelope-reveal hidden" aria-live="polite">
+  <div class="sectionhead"><div><p class="reveal-recipient" id="revealRecipient"></p><h3 id="revealTitle"></h3></div><button class="button light smallbtn" id="closeReveal">Stäng ×</button></div><p id="revealMessage"></p><p class="small">Gör det när det passar er. ❤️</p>
+ </div>
+ <div class="morbror-actions"><button type="button" class="button outline" id="showMorbror">🔑 Endast för morbror</button></div>
+ <div id="morbrorLogin" class="panel hidden">
+  <div class="sectionhead"><div><h3>Morbrors hemliga panel 🔐</h3><p class="small">Logga in med din PIN-kod.</p></div><button class="button light smallbtn" id="hideMorbrorLogin">Stäng ×</button></div>
+  <form id="morbrorForm"><div class="field"><label for="morbrorPin">PIN-kod</label><input id="morbrorPin" type="password" inputmode="numeric" pattern="[0-9]{4,8}" maxlength="8" autocomplete="off" required></div><button class="button gold" id="morbrorSubmit" type="submit">Lås upp</button><p class="small" id="morbrorMessage" role="status"></p></form>
+ </div>
+ <div id="morbrorPanel" class="panel hidden">
+  <div class="sectionhead"><div><h3>Morbrors kontrollpanel 🔑</h3><p class="small">Ändringar här gäller alla som öppnar nyårssidan.</p></div><button class="button outline smallbtn" id="morbrorLogout">Lås panelen</button></div>
+  <p id="adminStatus" class="small" role="status"></p>
+  <form id="intervalForm" class="admin-setting"><h4>Väntetid mellan hemligheter</h4><div class="field"><label for="adminInterval">Minuter efter senaste öppningen</label><input id="adminInterval" type="number" min="1" max="180" step="1" value="20" required></div><button type="submit" class="button gold">Spara väntetid</button><p class="small">En ändring räknas från när det senaste kuvertet öppnades. Första kuvertet kan öppnas direkt.</p></form>
+  <form id="adminEnvelopeForm" class="admin-setting"><h4 id="adminEditHeading">Lägg till ett hemligt kuvert</h4><div class="field"><label for="adminRecipient">Vem är det till?</label><select id="adminRecipient"><option>Alla</option><option>Rio</option><option>Noora</option><option>Vuxna</option></select></div><div class="field"><label for="adminTitle">Rubrik</label><input id="adminTitle" maxlength="80" required></div><div class="field"><label for="adminText">Hemligheten</label><textarea id="adminText" rows="4" maxlength="1000" required></textarea></div><div class="actions"><button type="submit" class="button">Spara kuvert</button><button type="button" class="button light" id="cancelEnvelopeEdit">Nytt / avbryt</button></div></form>
+  <h4>Våra kuvert</h4><div id="adminEnvelopeList"></div>
+  <details class="adult"><summary>Ändra PIN-kod</summary><form id="changePinForm" class="admin-setting"><div class="field"><label for="adminPinNew">Ny PIN (4–8 siffror)</label><input id="adminPinNew" type="password" inputmode="numeric" pattern="[0-9]{4,8}" maxlength="8" autocomplete="new-password" required></div><div class="field"><label for="adminPinRepeat">Upprepa PIN</label><input id="adminPinRepeat" type="password" inputmode="numeric" pattern="[0-9]{4,8}" maxlength="8" autocomplete="new-password" required></div><button type="submit" class="button">Ändra PIN</button></form></details>
+  <details class="adult"><summary>Återställning inför firandet</summary><p class="small">De här knapparna påverkar alla enheter. Använd dem bara om ni verkligen vill börja om.</p><div class="actions"><button type="button" class="button outline" id="resetEnvelopes">Stäng alla kuvert</button><button type="button" class="button danger" id="adminResetChoices">Rensa gemensamma val</button></div></details>
+ </div>
+</section>
+
+<section id="plan" class="page"><div class="sectionhead"><div><h2>Vår kvällsplan 📋</h2><p class="sub">En kväll helt i er egen takt. Här samlas lekar, pauser, meny och inköpslista.</p></div><button class="button outline no-print" id="printPlan">Skriv ut</button></div><div class="split"><div class="stack"><div class="panel"><h3>Våra valda lekar & pauser</h3><p class="small">En lista med idéer, inte ett schema. Välj nästa lek när det passar, ändra ordningen eller hoppa över en lek. Ni behöver inte hinna med allt.</p><div id="pickedGames" class="relaxed-plan-list"></div><div class="actions no-print relaxed-plan-actions"><button type="button" class="button light" id="addPlanPause">☕ Lägg till paus</button><button type="button" class="button outline" data-page="games">+ Hitta fler lekar</button></div></div><div class="panel"><h3>Nyårsmys i egen takt</h3><p class="small">Inga fasta tider att passa. Välj det som känns rätt för familjen och fira barnens tolvslag när ni vill.</p><div id="timeline"></div><div class="actions no-print"><button class="button gold" id="party">🎉 Fira barnens tolvslag!</button></div><p class="small" style="margin-top:10px">Fira med en gemensam nedräkning, musik ni själva väljer och alkoholfritt bubbel.</p></div><div class="panel"><h3>Vår meny</h3><div id="menuSummary"></div></div></div><div class="stack"><div class="panel"><h3>Gemensam inköpslista</h3><p class="small">Beräknas från sparade pizzor och drinkar. Toppings är ungefärliga; avrunda till butikens förpackningar.</p><div id="shopping" class="shopping" style="margin-top:12px"></div><details class="adult"><summary>Vuxendrinkar – alkohol separat</summary><div id="adultShopping" class="shopping"></div></details><div class="actions no-print"><button id="copyShopping" class="button">Kopiera lista</button><button id="resetChecks" class="button light">Avmarkera alla</button></div></div><div class="panel"><h3>Festfix</h3><div id="partyChecklist" class="checklist"></div></div><div class="panel no-print"><h3>Våra sparade val</h3><p class="small">Valen sparas gemensamt så att alla som öppnar sidan ser dem. Använd bara namn och uppgifter som familjen vill dela via länken.</p><div class="actions"><button class="button danger smallbtn" id="resetAll">Rensa gemensamma val (morbror)</button></div></div></div></div></section>
 </main><footer class="footer">Gott nytt år 2027! ✨ Gjord för en kväll tillsammans.</footer><div id="toast" class="toast" role="status" aria-live="polite"></div><div id="fireworks" class="fireworks" aria-hidden="true"></div>
 <script>
 "use strict";
@@ -189,10 +237,10 @@ state.customGames=state.customGames.filter(g=>g&&g.custom===true&&typeof g.id===
 if(!Array.isArray(state.games))state.games=[];
 state.games=state.games.filter(x=>typeof x==="string");
 
-function save(){try{localStorage.setItem("nyarsfest-v1",JSON.stringify(state))}catch{toast("Valen sparas bara under den här sessionen.")}}
+function save(){try{localStorage.setItem("nyarsfest-v1",JSON.stringify(state))}catch{toast("Valen sparas bara under den här sessionen.")}scheduleSharedSync()}
 let toastTimer;function toast(message){$("toast").textContent=message;$("toast").classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").classList.remove("show"),2600)}
 function celebrate(){const colors=["#ffcb71","#338bdb","#ef83b2","#72d4b8","#a791ed"];for(let i=0;i<38;i++){const e=document.createElement("i");e.className="confetti";e.style.cssText="left:"+Math.random()*100+"%;background:"+colors[i%colors.length]+";--dx:"+(Math.random()*200-100)+"px;animation-delay:"+Math.random()*.35+"s";$("fireworks").append(e);setTimeout(()=>e.remove(),2400)}}
-function navigate(id){if(!["home","drinks","pizza","games","plan"].includes(id))id="home";document.querySelectorAll(".page").forEach(x=>x.classList.toggle("active",x.id===id));document.querySelectorAll(".nav button").forEach(x=>x.getAttribute("data-page")===id?x.setAttribute("aria-current","page"):x.removeAttribute("aria-current"));if(id!=="games")stopTimer();if(id==="plan")renderPlan();window.scrollTo({top:0,behavior:"instant"});if(location.hash!=="#"+id)history.replaceState(null,"","#"+id)}
+function navigate(id){if(!["home","drinks","pizza","games","envelopes","plan"].includes(id))id="home";document.querySelectorAll(".page").forEach(x=>x.classList.toggle("active",x.id===id));document.querySelectorAll(".nav button").forEach(x=>x.getAttribute("data-page")===id?x.setAttribute("aria-current","page"):x.removeAttribute("aria-current"));if(id!=="games")stopTimer();if(id==="plan")renderPlan();if(id==="envelopes")updateEnvelopeClock(true);else if(typeof morbrorToken!=="undefined"&&morbrorToken)clearAdmin();window.scrollTo({top:0,behavior:"instant"});if(location.hash!=="#"+id)history.replaceState(null,"","#"+id)}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-page]");if(b)navigate(b.dataset.page)});window.addEventListener("hashchange",()=>navigate(location.hash.slice(1)));
 const count=()=>{const t=Date.parse("2027-01-01T00:00:00+01:00")-Date.now();if(t<=0){$("countdown").textContent="Gott nytt år! 🎉";return}const s=Math.floor(t/1000);$("countdown").textContent=Math.floor(s/86400)+" d  "+String(Math.floor(s/3600)%24).padStart(2,"0")+":"+String(Math.floor(s/60)%60).padStart(2,"0")+":"+String(s%60).padStart(2,"0")};count();setInterval(count,1000);
 let selectedColor="blue",selectedGarnish=[],selectedToppings=[],customDecorations=[],customPizzaToppings=[],customColorHex="#80c7f5",customColorName="",selectedFlavor="auto";
@@ -262,8 +310,8 @@ $("menuSummary").innerHTML=(state.drinks.length?'<strong>🥤 Drinkar</strong>'+
 renderPickedGames();const list=shoppingData();$("shopping").innerHTML=shopRows(list.normal);$("adultShopping").innerHTML=shopRows(list.adult);$("partyChecklist").innerHTML=partyItems.map((x,i)=>'<label><input type="checkbox" data-party="'+i+'" '+(state.party.includes(i)?"checked":"")+'><span>'+esc(x)+'</span></label>').join("")}
 function isPause(id){return /^pause-[0-9]+$/.test(id)}
 function addPause(){
- let n=1;while(state.games.includes("pause-"+n))n++;
- state.games.push("pause-"+n);save();renderPickedGames();
+ const id="pause-"+Date.now()+String(Math.floor(Math.random()*1000000)).padStart(6,"0");
+ state.games.push(id);save();renderPickedGames();
  toast("En paus är tillagd – ta så lång tid ni behöver!");
 }
 function renderPickedGames(){
@@ -388,6 +436,181 @@ function handleCustomGame(b){
  }
 }
 
+// Gemensam festdata (serverversion + konfliktfri synk av val).
+const SHARED_API="https://orkxiearzxnygvmwqmqi.supabase.co/functions/v1/nyarsfest";
+const SHARED_KEY="sb_publishable_d4y97XlbfGBMMVR3t1KIiQ_1s9EvIXM";
+const CHOICE_KEYS=["drinks","pizzas","games","done","shopping","party","bingoBoard","bingoMarked","customGames"];
+const SHARED_CACHE="nyarsfest-shared-base-v1";
+function choicesOnly(v){return Object.fromEntries(CHOICE_KEYS.map(k=>[k,Array.isArray(v?.[k])?v[k]:[]]))}
+function cloned(v){return JSON.parse(JSON.stringify(v))}
+function stable(v){return Array.isArray(v)?v.map(stable):v&&typeof v==="object"?Object.fromEntries(Object.keys(v).sort().map(k=>[k,stable(v[k])])):v}
+function sameChoice(a,b){return JSON.stringify(stable(a))===JSON.stringify(stable(b))}
+function mergeItems(base,local,remote,key,ordered=false){
+ const bm=new Map(base.map(v=>[key(v),v])),lm=new Map(local.map(v=>[key(v),v])),rm=new Map(remote.map(v=>[key(v),v]));
+ for(const [id] of bm)if(!lm.has(id))rm.delete(id);
+ for(const [id,v] of lm)if(!bm.has(id)||!sameChoice(v,bm.get(id)))rm.set(id,v);
+ if(ordered){
+  const before=base.map(key).filter(x=>lm.has(x)),after=local.map(key).filter(x=>bm.has(x));
+  if(!sameChoice(before,after)){
+   const result=[];for(const x of local.map(key))if(rm.has(x)){result.push(rm.get(x));rm.delete(x)}
+   return [...result,...rm.values()];
+  }
+ }
+ return [...rm.values()];
+}
+function mergeChoices(base,local,remote){
+ const result=choicesOnly(remote);
+ for(const k of CHOICE_KEYS){
+  const b=base[k]||[],l=local[k]||[],r=remote[k]||[];
+  if(sameChoice(b,l))continue;
+  if(k==="bingoBoard"){result[k]=l;continue}
+  const objects=["drinks","pizzas","customGames"].includes(k);
+  result[k]=mergeItems(b,l,r,objects?x=>x.id:x=>x,k==="games");
+ }
+ if(!sameChoice(base.bingoBoard,local.bingoBoard))result.bingoMarked=local.bingoMarked;
+ else if(!sameChoice(base.bingoBoard,remote.bingoBoard))result.bingoMarked=remote.bingoMarked;
+ return result;
+}
+let sharedBase=choicesOnly(defaults()),sharedVersion=0,localSyncTimer=0,sharedBusy=false,sharedAgain=false,sharedConnected=false;
+try{const c=JSON.parse(localStorage.getItem(SHARED_CACHE));if(c&&c.base){sharedBase=choicesOnly(c.base);sharedVersion=Number(c.version)||0}}catch{}
+function persistShared(){try{localStorage.setItem("nyarsfest-v1",JSON.stringify(state));localStorage.setItem(SHARED_CACHE,JSON.stringify({base:sharedBase,version:sharedVersion}))}catch{}}
+function sharedStatus(message,kind){const n=$("sharedStatus");if(n){n.textContent=message;n.dataset.kind=kind}}
+function scheduleSharedSync(){clearTimeout(localSyncTimer);sharedStatus("⟳ Sparar gemensamt…","busy");localSyncTimer=setTimeout(syncShared,350)}
+async function sharedRequest(action,extra={}){
+ const response=await fetch(SHARED_API,{method:"POST",headers:{"Content-Type":"application/json","apikey":SHARED_KEY},body:JSON.stringify({action,...extra})});
+ const data=await response.json();if(!response.ok)throw new Error(data.error||"Anslutningen misslyckades.");
+ return data;
+}
+function applySharedResult(snapshot,data){
+ const remote=choicesOnly(data.state),next=mergeChoices(snapshot,choicesOnly(state),remote),changed=!sameChoice(choicesOnly(state),next);
+ state={...state,...next};sharedBase=cloned(remote);sharedVersion=data.version;persistShared();
+ if(changed){renderSaved();renderGames();renderPlan();if(currentGame==="bingo"&&state.bingoBoard.length===9)renderExtraGame()}
+ if(data.envelopes)applyEnvelopeSnapshot(data.envelopes);
+ return !sameChoice(choicesOnly(state),sharedBase);
+}
+async function syncShared(){
+ if(sharedBusy){sharedAgain=true;return}
+ sharedBusy=true;sharedAgain=false;
+ try{
+  let data=await sharedRequest("read");if(data.error)throw new Error(data.error);
+  const snapshot=cloned(choicesOnly(state)),base=cloned(sharedBase);
+  let merged=mergeChoices(base,snapshot,choicesOnly(data.state));
+  for(let n=0;n<3&&!sameChoice(merged,choicesOnly(data.state));n++){
+   const saved=await sharedRequest("save",{choices:merged,version:data.version});
+   if(saved.error==="conflict"){data=saved;merged=mergeChoices(base,snapshot,choicesOnly(data.state));continue}
+   if(saved.error)throw new Error(saved.error);data=saved;break;
+  }
+  if(!sameChoice(merged,choicesOnly(data.state))){
+   // Preserve the unsent local intent until the next retry rather than dropping it.
+   if(data.error==="conflict")throw new Error("Samtidiga ändringar. Försöker igen.");
+  }
+  sharedConnected=true;const pending=applySharedResult(snapshot,data);
+  sharedStatus(pending?"⟳ Sparar gemensamt…":"✓ Gemensamma val sparade","ok");
+  if(pending)sharedAgain=true;
+ }catch(e){sharedConnected=false;sharedStatus("⚠ Offline – val sparas tillfälligt här. Försöker igen.","offline");updateEnvelopeClock()}
+ finally{sharedBusy=false;if(sharedAgain){clearTimeout(localSyncTimer);localSyncTimer=setTimeout(syncShared,500)}}
+}
+$("sharedRetry").onclick=()=>syncShared();
+window.addEventListener("online",()=>syncShared());
+window.addEventListener("focus",()=>syncShared());
+
+// Morbrors kuvert. Oöppnade hemligheter skickas aldrig till gästvyn.
+let envelopeData=null,envelopeDeadline=0,envelopeLock=null,envelopeBusy=false,selectedEnvelope="",morbrorToken="",adminItems=[],adminEditId="",adminBusy=false;
+function applyEnvelopeSnapshot(data){
+ const changed=!envelopeData||!sameChoice(envelopeData.items,data.items);
+ envelopeData=data;envelopeDeadline=Date.now()+Math.max(0,Number(data.remainingMs)||0);
+ updateEnvelopeClock(changed);
+}
+function envelopeRemaining(){return Math.max(0,envelopeDeadline-Date.now())}
+function updateEnvelopeClock(force=false){
+ const clock=$("envelopeClock"),lead=$("envelopeClockLabel");if(!clock||!lead)return;
+ let locked=true;
+ if(!envelopeData||!sharedConnected){lead.textContent="Ansluter till festens gemensamma kuvert";clock.textContent="Väntar…";}
+ else{
+  const left=envelopeRemaining(),unopened=envelopeData.items.filter(x=>!x.openedAt).length;
+  locked=left>0||envelopeBusy||!unopened;
+  if(!unopened){lead.textContent="Alla kuvert är öppnade";clock.textContent="Gott nytt år! ✨"}
+  else if(left>0){const seconds=Math.ceil(left/1000);lead.textContent="Nästa hemlighet kan öppnas om";clock.textContent=String(Math.floor(seconds/60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0")}
+  else{lead.textContent="Ett nytt kuvert väntar";clock.textContent="Redo att öppna! ✨"}
+ }
+ if(force||envelopeLock!==locked){envelopeLock=locked;renderEnvelopes()}
+}
+function renderEnvelopes(){
+ const box=$("envelopeCards");if(!box)return;
+ if(!envelopeData){box.innerHTML='<p class="empty">Kuverten hämtas från familjens gemensamma fest.</p>';return}
+ box.innerHTML=envelopeData.items.map((g,i)=>{
+  const opened=!!g.openedAt,disabled=!opened&&envelopeLock,active=selectedEnvelope===g.id;
+  return '<button type="button" class="secret-envelope'+(opened?' opened':'')+(active?' selected':'')+'" data-envelope="'+esc(g.id)+'" '+(disabled?'disabled':'')+' aria-label="'+esc((opened?"Läs öppnat kuvert ":"Öppna kuvert ")+(i+1)+" till "+g.recipient)+'"><span class="envelope-paper"><span class="envelope-seal">'+(opened?'✓':'✦')+'</span></span><strong>Kuvert '+(i+1)+'</strong><span class="envelope-recipient">Till '+esc(g.recipient)+'</span><span class="envelope-state">'+(opened?'Öppnat – läs igen':disabled?'🔒 Väntar':'Öppna hemligheten')+'</span></button>';
+ }).join("")||'<p class="empty">Morbror har ännu inte lagt in några kuvert.</p>';
+}
+function revealEnvelope(g){
+ selectedEnvelope=g.id;const box=$("envelopeReveal");$("revealRecipient").textContent="Till "+g.recipient;$("revealTitle").textContent=g.title;$("revealMessage").textContent=g.message;box.classList.remove("hidden");renderEnvelopes();box.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+$("closeReveal").onclick=()=>{$("envelopeReveal").classList.add("hidden");selectedEnvelope="";renderEnvelopes()};
+$("envelopeCards").onclick=async e=>{
+ const b=e.target.closest("[data-envelope]");if(!b||envelopeBusy||!envelopeData)return;
+ const item=envelopeData.items.find(x=>x.id===b.dataset.envelope);if(!item)return;
+ if(item.openedAt){revealEnvelope(item);return}
+ if(!sharedConnected||envelopeRemaining()>0)return;
+ envelopeBusy=true;updateEnvelopeClock(true);
+ try{
+  const data=await sharedRequest("open",{id:item.id});
+  if(data.envelopes)applyEnvelopeSnapshot(data.envelopes);
+  if(data.error){toast(data.error);return}
+  const opened=data.envelopes.items.find(x=>x.id===item.id);
+  if(opened?.openedAt){revealEnvelope(opened);celebrate();toast("En hemlighet är avslöjad!")}
+ }catch(e){toast("Kuvertet gick inte att öppna. Försök igen när sidan är ansluten.")}
+ finally{envelopeBusy=false;updateEnvelopeClock(true)}
+};
+function showMorbrorLogin(){
+ $("morbrorLogin").classList.remove("hidden");$("morbrorPin").value="";$("morbrorMessage").textContent="";$("morbrorLogin").scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+$("showMorbror").onclick=()=>{if(morbrorToken){$("morbrorPanel").scrollIntoView({behavior:"smooth",block:"nearest"});return}showMorbrorLogin()};
+function clearAdmin(){
+ morbrorToken="";adminItems=[];adminEditId="";$("morbrorPanel").classList.add("hidden");$("adminEnvelopeList").innerHTML="";$("adminTitle").value="";$("adminText").value="";$("adminPinNew").value="";$("adminPinRepeat").value="";$("morbrorPin").value="";$("morbrorLogin").classList.add("hidden");
+}
+function renderAdmin(){
+ $("adminEnvelopeList").innerHTML=adminItems.map((g,i)=>'<div class="admin-env-row"><div><strong>Kuvert '+(i+1)+': '+esc(g.title)+'</strong><small>Till '+esc(g.recipient)+(g.openedAt?' · Öppnat':'')+'</small><p>'+esc(g.message)+'</p></div>'+(!g.openedAt?'<div class="actions"><button type="button" class="button light smallbtn" data-edit-envelope="'+esc(g.id)+'">Ändra</button><button type="button" class="button outline smallbtn" data-delete-envelope="'+esc(g.id)+'">Ta bort</button></div>':'')+'</div>').join("");
+}
+async function doAdmin(action,extra={}){
+ if(adminBusy||!morbrorToken)return null;adminBusy=true;$("adminStatus").textContent="Sparar…";
+ try{
+  const data=await sharedRequest(action,{token:morbrorToken,...extra});
+  if(data.envelopes)applyEnvelopeSnapshot(data.envelopes);
+  if(data.error){$("adminStatus").textContent=data.error;if(data.error.includes("Logga in")){clearAdmin();showMorbrorLogin();$("morbrorMessage").textContent=data.error}return null}
+  if(data.adminItems){adminItems=data.adminItems;renderAdmin()}
+  $("adminStatus").textContent="✓ Sparat för hela familjen";return data;
+ }catch(e){$("adminStatus").textContent="Kunde inte spara. Försök igen.";return null}
+ finally{adminBusy=false}
+}
+$("morbrorForm").onsubmit=async e=>{
+ e.preventDefault();if(adminBusy)return;const pin=$("morbrorPin").value.trim();if(!/^\d{4,8}$/.test(pin)){$("morbrorMessage").textContent="Ange 4–8 siffror.";return}
+ adminBusy=true;$("morbrorSubmit").disabled=true;$("morbrorMessage").textContent="Kontrollerar PIN…";
+ try{
+  const data=await sharedRequest("login",{pin});$("morbrorPin").value="";
+  if(data.error){$("morbrorMessage").textContent=data.error;return}
+  morbrorToken=data.token;adminItems=data.adminItems;applyEnvelopeSnapshot(data.envelopes);$("morbrorLogin").classList.add("hidden");$("morbrorPanel").classList.remove("hidden");$("adminInterval").value=data.envelopes.interval;$("adminStatus").textContent="Inloggad som morbror 🔑";renderAdmin();$("morbrorPanel").scrollIntoView({behavior:"smooth",block:"nearest"});
+ }catch(e){$("morbrorMessage").textContent="Kunde inte logga in just nu."}
+ finally{adminBusy=false;$("morbrorSubmit").disabled=false}
+};
+$("hideMorbrorLogin").onclick=()=>{$("morbrorPin").value="";$("morbrorLogin").classList.add("hidden")};
+$("morbrorLogout").onclick=async()=>{if(morbrorToken)try{await sharedRequest("logout",{token:morbrorToken})}catch{}clearAdmin();toast("Morbrors panel är låst.")};
+$("intervalForm").onsubmit=async e=>{e.preventDefault();const n=Number($("adminInterval").value);if(!Number.isInteger(n)||n<1||n>180){$("adminStatus").textContent="Välj 1–180 minuter.";return}await doAdmin("set_interval",{minutes:n})};
+function resetEnvelopeEditor(){adminEditId="";$("adminTitle").value="";$("adminText").value="";$("adminRecipient").value="Alla";$("adminEditHeading").textContent="Lägg till ett hemligt kuvert"}
+$("adminEnvelopeForm").onsubmit=async e=>{e.preventDefault();const title=$("adminTitle").value.trim(),message=$("adminText").value.trim(),recipient=$("adminRecipient").value;if(!title||!message)return;const data=await doAdmin("save_envelope",{id:adminEditId,title,message,recipient});if(data)resetEnvelopeEditor()};
+$("cancelEnvelopeEdit").onclick=resetEnvelopeEditor;
+$("adminEnvelopeList").onclick=async e=>{
+ const b=e.target.closest("[data-edit-envelope],[data-delete-envelope]");if(!b)return;
+ if(b.dataset.editEnvelope){const g=adminItems.find(x=>x.id===b.dataset.editEnvelope);if(!g||g.openedAt)return;adminEditId=g.id;$("adminTitle").value=g.title;$("adminText").value=g.message;$("adminRecipient").value=g.recipient;$("adminEditHeading").textContent="Ändra hemligt kuvert";$("adminEnvelopeForm").scrollIntoView({behavior:"smooth",block:"nearest"});return}
+ if(b.dataset.deleteEnvelope&&confirm("Ta bort det oöppnade kuvertet för alla?"))await doAdmin("delete_envelope",{id:b.dataset.deleteEnvelope});
+};
+$("changePinForm").onsubmit=async e=>{e.preventDefault();const a=$("adminPinNew").value,b=$("adminPinRepeat").value;if(a!==b||!/^\d{4,8}$/.test(a)){$("adminStatus").textContent="PIN-koderna måste matcha och vara 4–8 siffror.";return}const d=await doAdmin("change_pin",{pin:a});if(d){clearAdmin();showMorbrorLogin();$("morbrorMessage").textContent="PIN ändrad. Logga in med din nya kod."}};
+$("resetEnvelopes").onclick=async()=>{if(confirm("Vill du stänga alla öppnade kuvert och nollställa väntetiden för hela familjen?")){if(await doAdmin("reset_envelopes")){$("envelopeReveal").classList.add("hidden");selectedEnvelope="";renderEnvelopes()}}};
+$("adminResetChoices").onclick=async()=>{if(confirm("Rensa alla gemensamma drinkar, pizzor, lekar och checklistor för hela familjen?")){const data=await doAdmin("reset_choices");if(data){state={...state,...choicesOnly(data.state)};sharedBase=cloned(choicesOnly(data.state));sharedVersion=data.version;persistShared();renderSaved();renderGames();renderPlan();toast("Alla gemensamma val är rensade.")}}};
+$("resetAll").onclick=()=>{navigate("envelopes");if(!morbrorToken)showMorbrorLogin();else $("morbrorPanel").scrollIntoView({behavior:"smooth",block:"nearest"});toast("Rensa gemensamma val i morbrors PIN-skyddade panel.")};
+function startSharedParty(){syncShared();setInterval(()=>{if(document.visibilityState!=="hidden")syncShared()},10000);setInterval(()=>updateEnvelopeClock(),1000)}
+
 updateDrink();updatePizza();renderSaved();renderGames();renderPlan();navigate(location.hash.slice(1)||"home");
+startSharedParty();
 </script>
 </body></html>
